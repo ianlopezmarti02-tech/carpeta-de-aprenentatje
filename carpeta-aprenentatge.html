@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carpeta d'Aprenentatge</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#080808;--v:#8B00FF;--p:#A855F7;--l:#C084FC;--b:#3B82F6;--t:#f3eefc;--m:#a79bc0;--g:rgba(168,85,247,.08);--bd:rgba(168,85,247,.28)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--t);font:400 1rem/1.6 'Space Grotesk',system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Sora,'Space Grotesk',sans-serif}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.blob{position:fixed;border-radius:50%;filter:blur(110px);opacity:.35;z-index:0;pointer-events:none;animation:fl 18s ease-in-out infinite alternate}
+.b1{width:46vw;height:46vw;background:var(--v);top:-12vw;left:-10vw}
+.b2{width:36vw;height:36vw;background:var(--b);bottom:-10vw;right:-8vw;opacity:.2;animation-delay:-8s}
+@keyframes fl{to{transform:translate(8vw,6vw) scale(1.15)}}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;gap:1.2rem;align-items:center;padding:.7rem 1.4rem;background:rgba(8,8,8,.6);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+nav b{font:800 .95rem Sora;color:var(--l);text-shadow:0 0 14px var(--v);white-space:nowrap}
+nav div{display:flex;gap:1.1rem;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav a{color:var(--m);text-decoration:none;font-size:.9rem;white-space:nowrap;transition:.3s}
+nav a:hover{color:#fff;text-shadow:0 0 12px var(--p)}
+main,footer{position:relative;z-index:1}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:6rem 6vw 3rem;max-width:1200px;margin:auto}
+.hero small{color:var(--l);font-size:1rem;letter-spacing:.04em;opacity:0;animation:up 1s .2s forwards}
+.hero h1{font-weight:800;font-size:clamp(2.3rem,9.5vw,7.4rem);line-height:.98;margin:.8rem 0 1.4rem;letter-spacing:-.03em;background:linear-gradient(100deg,#fff 10%,var(--l) 45%,var(--v) 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 28px rgba(139,0,255,.55));opacity:0;animation:up 1.1s .45s forwards}
+.hero h2{font:300 clamp(1.1rem,2.6vw,1.7rem);color:var(--l);max-width:30ch;opacity:0;animation:up 1s .7s forwards}
+.hero p{color:var(--m);max-width:56ch;margin:1.2rem 0 2.2rem;opacity:0;animation:up 1s .95s forwards}
+.btn{align-self:flex-start;display:inline-block;padding:.95rem 2rem;border-radius:99px;color:#fff;text-decoration:none;font-weight:700;background:linear-gradient(120deg,var(--v),var(--p));box-shadow:0 0 28px rgba(139,0,255,.55);transition:.35s;opacity:0;animation:up 1s 1.2s forwards;border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 0 50px rgba(168,85,247,.85)}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+section{padding:5rem 6vw;max-width:1280px;margin:auto}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+h2.t{font-size:clamp(1.8rem,4.5vw,3rem);font-weight:800;margin-bottom:.5rem;text-shadow:0 0 30px rgba(168,85,247,.5)}
+.lead{color:var(--m);max-width:60ch;margin-bottom:2.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.4rem}
+.card{position:relative;aspect-ratio:3/4;min-height:500px;border-radius:20px;overflow:hidden;border:1px solid var(--bd);background:#120a1d;cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .5s;-webkit-tap-highlight-color:transparent}
+.img{position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,hsl(var(--h),90%,45%),transparent 60%),linear-gradient(160deg,hsl(var(--h),70%,18%),#0b0612);background-size:cover;background-position:center;transition:transform .8s,filter .6s}
+.ph{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:4.6rem;filter:drop-shadow(0 0 22px hsl(var(--h),100%,65%))}
+.ph i{display:block;font:normal 400 .66rem 'Space Grotesk';color:var(--m);margin-top:.5rem;filter:none}
+.card.hasimg .ph{display:none}
+.front{position:absolute;left:0;right:0;bottom:0;padding:3rem 1.2rem 1.1rem;background:linear-gradient(transparent,rgba(8,8,8,.92));transition:.4s}
+.front span{font-size:.75rem;color:var(--l)}
+.front h3{font-size:1.08rem;line-height:1.25;font-weight:600}
+.panel{position:absolute;inset:0;padding:1.2rem 1.1rem;overflow-y:auto;background:linear-gradient(170deg,rgba(139,0,255,.82),rgba(20,6,38,.95) 70%);backdrop-filter:blur(8px);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .45s,transform .45s;scrollbar-width:thin;scrollbar-color:var(--l) transparent}
+.panel h3{font-size:1rem;margin-bottom:.6rem;color:#fff}
+.s{margin-bottom:.75rem;padding-left:.7rem;border-left:2px solid var(--l)}
+.s b{display:block;font-size:.74rem;color:var(--l);font-weight:700}
+.s p{font-size:.86rem;line-height:1.5;color:#ece4fa}
+.card.open{border-color:var(--l);box-shadow:0 0 40px rgba(168,85,247,.55)}
+.card.open .panel{opacity:1;transform:none;pointer-events:auto}
+.card.open .front{opacity:0}
+@media(hover:hover){.card:hover{transform:translateY(-8px);border-color:var(--l);box-shadow:0 0 40px rgba(168,85,247,.55)}.card:hover .img{transform:scale(1.08);filter:brightness(.55)}.card:hover .panel{opacity:1;transform:none;pointer-events:auto}.card:hover .front{opacity:0}}
+.sk{color:var(--l)!important;font-weight:500}
+.cam{display:none;position:absolute;top:.6rem;right:.6rem;z-index:3;padding:.35rem .7rem;border-radius:99px;border:1px solid var(--l);background:rgba(8,8,8,.8);color:#fff;font:inherit;font-size:.75rem;cursor:pointer}
+body.edit .cam{display:block}
+body.edit .card{cursor:default}
+body.edit .card .panel{opacity:1;transform:none;pointer-events:auto}
+body.edit .card .front{opacity:0}
+body.edit [contenteditable]{outline:1px dashed var(--l);outline-offset:3px;border-radius:4px;background:rgba(255,255,255,.07);cursor:text}
+.glass{background:var(--g);border:1px solid var(--bd);border-radius:20px;padding:1.6rem;backdrop-filter:blur(12px);transition:.4s}
+.glass:hover{box-shadow:0 0 34px rgba(139,0,255,.35);border-color:var(--l)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem}
+.glass h3{color:var(--l);margin-bottom:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.chips span{padding:.35rem .9rem;border-radius:99px;border:1px solid var(--bd);background:var(--g);font-size:.85rem;transition:.3s}
+.chips span:hover{border-color:var(--l);box-shadow:0 0 16px var(--p)}
+footer{text-align:center;color:var(--m);padding:3rem 1rem 5rem;font-size:.85rem}
+.tools{position:fixed;left:1rem;bottom:1rem;z-index:60;display:flex;gap:.5rem;flex-wrap:wrap}
+.tools button,#top{border:1px solid var(--l);background:rgba(20,6,38,.85);backdrop-filter:blur(10px);color:#fff;border-radius:99px;padding:.6rem 1.1rem;font:inherit;font-size:.85rem;cursor:pointer;transition:.3s}
+.tools button:hover,#top:hover{box-shadow:0 0 22px var(--p)}
+#rs{display:none}body.edit #rs{display:block}
+#top{position:fixed;right:1rem;bottom:1rem;z-index:60;width:46px;height:46px;padding:0;font-size:1.2rem;opacity:0;pointer-events:none}
+#top.show{opacity:1;pointer-events:auto}
+a:focus-visible,button:focus-visible,.card:focus-visible{outline:2px solid var(--l);outline-offset:3px}
+@media(max-width:600px){nav b{display:none}nav div{margin-left:0}section{padding:3.5rem 5vw}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas><div class="blob b1"></div><div class="blob b2"></div>
+<nav><b>CARPETA ✦ 2026</b><div><a href="#inici">Inici</a><a href="#activitats">Activitats</a></div></nav>
+<main>
+<header class="hero" id="inici">
+<small>Emprenedoria · Aprenentatge · Creixement personal</small>
+<h1>CARPETA D'APRENENTATGE</h1>
+<h2>Cada repte és una pista del camí que vull construir.</h2>
+<p>Aquí recullo les activitats del curs: què vam fer, què n'he après i quines habilitats he desenvolupat. Passa el cursor per sobre de cada targeta (o toca-la al mòbil) per descobrir-ne els detalls.</p>
+<a class="btn" href="#activitats">Comença a explorar</a>
+</header>
+
+<section id="activitats">
+<h2 class="t rv">Activitats</h2>
+<p class="lead rv">Les 24 activitats del curs. Cada targeta amaga la seva història.</p>
+<div class="grid" id="grid"></div>
+</section>
+
+</main>
+<footer>Carpeta d'Aprenentatge · Emprenedoria · Curs 2026</footer>
+<div class="tools"><button id="ed">✎ Mode edició</button><button id="rs">↺ Restableix tot</button></div>
+<button id="top" aria-label="Torna amunt">↑</button>
+<input type="file" id="file" accept="image/*" hidden>
+
+<script>
+/* ===== DADES: edita aquí els textos per defecte (o usa el Mode edició a la web) =====
+   [títol, emoji, to (0-360), En què consistia, Habilitats]  */
+const P='✎ Provisional: escriu aquí el teu text.';
+const T='✎ Provisional: afegeix aquí l\'enunciat de l\'activitat.';
+const A=[
+["«Captura» – Qüestionari d'orientació","🧭",265,"Qüestionari per valorar aptituds, actituds i interessos professionals. El resultat mostra l'afinitat amb 12 àrees (Ciències de la Naturalesa, Humanístic-Socials, Tècnic-Industrials, Administració-Gestió, Idiomes, Arts, Medicina, Educació…) i els estudis de cada grup.","Autoconeixement, Orientació acadèmica, Presa de decisions"],
+["Crea la Feina del Futur","🚀",280,T,"✎ Provisional"],
+["Com canviarà el món","🌍",225,T,"✎ Provisional"],
+["Itineraris Formatius","🎓",250,"Després del qüestionari, planificar el teu itinerari formatiu: estudis, nota d'accés, on aniràs, transport… tot el que cal per arribar-hi, i exposar-ho amb una presentació davant la classe.","Planificació, Autoconeixement, Comunicació oral"],
+["El Desafiament «Lego Mut»","🧱",300,"Construir en equip una torre amb normes estrictes (mínim 4 blocs de base, colors prohibits segons el pis, verd i vermell mai en contacte). Un membre veu la foto però no pot tocar ni parlar; els altres no parlen i van amb els ulls tapats.","Empatia, Escolta activa, Creativitat, Resolució de problemes, Treball en equip"],
+["Error o oportunitat?! 2a Part","🌊",240,"Simulació de crisi «Aigua al vaixell!»: a partir d'una idea de negoci, arriba una Carta de Crisi i teniu 15 minuts per pivotar i redissenyar el model de negoci. Després, 3 minuts per presentar el «Dictamen de Resiliència».","Adaptabilitat, Resiliència, Presa de decisions, Presentació oral"],
+["Caçadors de Fakes i IA","🕵️",215,"Convertits en una Agència d'Auditoria de la Informació, per parelles o equips de 3, cal examinar un «Dossier de Proves» de 4 elements sobre un tema actual amb la Guia de Detecció del Caçador.","Ètica digital, Esperit crític, Responsabilitat informativa, Verificació de dades"],
+["El Búnquer del Pensament Divergent","☢️",285,"Any 2085: una tempesta solar deixa el planeta sense electricitat i l'institut és un búnquer. Prohibit fer foc i prohibit usar cap objecte per a la seva funció original: cal reutilitzar-los de manera divergent.","Pensament divergent, Creativitat, Flexibilitat cognitiva, Resolució de problemes oberts"],
+["Repte en equip: «Sí, i a més...»","💡",270,"Dissenyar en equips de 4-5 persones l'esdeveniment més increïble de l'institut. Regla d'or: prohibit dir «NO» o «PERÒ». Cada intervenció comença amb «Sí, i a més…» i afegeix un detall nou a la idea.","Creativitat, Col·laboració, Escolta activa, Pensament positiu"],
+["Comunicació Empàtica","🤝",255,T,"Empatia, Comunicació (✎ provisional)"],
+["L'Anunci Impossible","📣",310,"Convèncer la classe que un producte completament boig és una idea genial. Anunci de 30-45 segons amb nom cridaner, eslògan, demostració actuada i un prototip; tothom ha de tenir un paper.","Creativitat, Persuasió, Comunicació oral, Treball en equip"],
+["ERROR O OPORTUNITAT?!","🔄",235,"Analitzar errors reals del mercat per transformar un «fracàs» en una oportunitat: «Museu dels Fracassos». Cal respondre quina era la idea original, la causa principal del fracàs i la lliçó per a qualsevol emprenedor.","Anàlisi, Esperit crític, Aprendre de l'error"],
+["Reflexió activitat Marshmallow","🍡",290,"Reflexió escrita sobre l'activitat: què vas triar i per què, què vas sentir mentre feies els problemes i per a què serveix tenir paciència a la vida.","Autoreflexió, Paciència, Gestió emocional"],
+["Instruccions de fabricació de la caixa","📦",260,T,"✎ Provisional"],
+["Reptes de Producció: «La Fàbrica Precisa»","🏭",245,"Fabricar en equip 5 caixes de paper idèntiques en temps mínim, amb una línia de producció: cada membre té una estació. Si un plec falla, el paper es descarta. No guanya qui més corre, sinó qui té més disciplina, precisió i autocontrol.","Precisió, Autocontrol, Disciplina, Comunicació clara, Treball en equip"],
+["Els 3 estils de resposta davant un conflicte","⚖️",275,"Els tres estils: el tovet/submís, el bronques/agressiu i l'estratègic/assertiu. Role-playing en parelles: representar una reacció en «mode bronques» i una resposta assertiva, mantenint el control sense cridar ni insultar.","Assertivitat, Gestió de conflictes, Autocontrol, Comunicació"],
+["«El dilema del grup»","👥",220,"Cas: uns companys humilien algú en un vídeo. En grups de 4 i en 10 minuts, analitzar quina és la reacció més fàcil i la més difícil, quin preu té fer el correcte i com actuar sense ser «xivato» ni còmplice passiu.","Ètica, Pensament crític, Empatia, Responsabilitat"],
+["Objectes Creativitat","🎨",295,"(Classroom: «Posem-nos creatius») Per grups, cada equip rep un objecte amb una utilitat, però n'ha de buscar una altra de més creativa i «vendre» el nou producte: dibuixar-lo o escriure'l amb nom comercial i frase de descripció, i fer un pitch ràpid i atractiu.","Creativitat, Pensament divergent, Persuasió, Treball en equip"],
+["CV (Currículum Vitae)","📄",230,T,"✎ Provisional"],
+["Entrevista de feina","💼",262,T,"✎ Provisional"],
+["Repte inicial: La torre d'emprenedoria!","🥤",255,"Primera activitat avaluable del trimestre: construir la torre més alta possible només amb els gots de plàstic assignats. Ha de mantenir-se dreta sola 10 segons sense que ningú la toqui. Es valora l'eficàcia i alçada (40 %) i el treball en equip i organització (30 %); si cau, compta l'última estructura estable.","Presa de decisions, Gestió de recursos, Gestió del risc, Treball en equip","Vaig lliurar el document «estrategia per concurs de gots»."],
+["COLORS","🔷",268,"Després del repte de construir figures amb policubs, amb rols concrets (líder, comunicador i constructors), fer una reflexió personal: com es va organitzar el grup, què va fer bé el líder, com es van sentir els constructors, què s'ha après sobre lideratge i comunicació i què canviaríeu.","Lideratge, Comunicació, Treball en equip, Autoreflexió"],
+["«Activitat Informe Canvis Formatat»","📝",222,"Redactar un informe formal sobre l'ús dels telèfons mòbils a l'institut. Durant el procés arriben noves directrius dins del mateix document que obliguen a modificar o ampliar l'informe: cal adaptar-se als canvis mantenint la coherència del text.","Redacció formal, Adaptabilitat, Coherència del text, Competència digital","Vaig lliurar l'informe en un document Word adjunt."],
+["ELEVATOR PITCH","🛗",272,"Triar una feina fictícia o real i convèncer el «cap objectiu» en només 1 minut que ets el candidat ideal: qui ets i un punt fort, en què ets bo/bona, per què t'interessa aquesta feina o empresa i una frase final que mostri confiança.","Comunicació oral, Persuasió, Síntesi, Autopromoció","Vaig lliurar 2 arxius adjunts."]
+];
+const SEC={sobre:'✎ Provisional: presenta\'t aquí (qui ets, què t\'agrada, què vols fer en el futur).',evolucio:'✎ Provisional: explica com has evolucionat durant el curs, quines dificultats has trobat i què has millorat.',aprenentatges:'✎ Provisional: resumeix les competències que has desenvolupat durant el curs. Les habilitats de cada activitat apareixen automàticament sota aquest text.',final:'✎ Provisional: reflexió general sobre tot el que has après durant el curs.',personal:'✎ Provisional: la teva experiència, la teva opinió i com t\'ha ajudat l\'assignatura.'};
+const K='carpeta-aprenentatge-v2';
+/* Textos de les targetes: [En què consistia i què he après, Conclusió personal]. Les 4 darreres activitats (21-24) encara no tenen text definitiu. */
+const X=[["Aquesta activitat consistia a fer un qüestionari en una pàgina web per conèixer millor els meus interessos, capacitats i coneixements. A partir de les meves respostes, el qüestionari em mostrava diferents opcions i orientacions sobre el meu futur acadèmic i professional. He après a identificar millor les meves habilitats i a descobrir quins estudis o professions podrien encaixar amb mi.", "Aquesta activitat m'ha ajudat a conèixer-me millor i a pensar en què vull fer en el futur. També m'ha servit per començar a tenir més clares les meves opcions."], ["Aquesta activitat consistia a imaginar i crear una professió que podria existir en el futur, tenint en compte els canvis tecnològics i les noves necessitats de la societat. Havíem de pensar en les seves funcions, característiques i habilitats necessàries. He après que el món laboral està canviant constantment i que és important adaptar-se als nous temps.", "M'ha ajudat a desenvolupar la imaginació i a pensar en les possibilitats laborals del futur. També he entès que moltes professions encara estan per inventar."], ["Aquesta activitat consistia a reflexionar sobre com podria ser el món d'aquí a uns anys i quins canvis podrien produir-se en la societat, la tecnologia i el treball. Havíem de pensar en les transformacions que poden afectar la nostra manera de viure. He après que la innovació i els avenços tecnològics poden canviar molt el nostre futur.", "M'ha ajudat a pensar més enllà del present i a imaginar diferents escenaris de futur. També m'ha fet veure la importància d'estar preparat per als canvis."], ["Aquesta activitat consistia a conèixer les diferents opcions d'estudis que tenim després de l'etapa educativa actual. Vam treballar les diferents possibilitats formatives i els camins que podem seguir segons els nostres interessos. He après que hi ha moltes maneres de continuar estudiant i que és important escollir un itinerari adequat als meus objectius.", "M'ha ajudat a conèixer millor les opcions acadèmiques que tinc disponibles. També m'ha servit per començar a decidir quin camí vull seguir."], ["Aquesta activitat consistia a superar un repte utilitzant peces de LEGO i treballant la comunicació i la coordinació. Calia prestar atenció a les instruccions i trobar la manera de completar el repte. He après que la comunicació, la paciència i el treball en equip són molt importants per aconseguir un objectiu.", "M'ha ajudat a entendre que per treballar en equip cal escoltar i confiar en els altres. També he après que una bona organització facilita molt la feina."], ["Aquesta activitat consistia a reflexionar sobre els errors i les dificultats que ens podem trobar quan fem alguna cosa. Havíem de veure les situacions des d'una perspectiva diferent i buscar-hi possibles oportunitats de millora. He après que equivocar-se forma part de l'aprenentatge i que cada error ens pot ajudar a millorar.", "M'ha ajudat a no veure els errors només com una cosa negativa. Ara entenc que també poden ser una oportunitat per aprendre i avançar."], ["Aquesta activitat consistia a aprendre a identificar notícies falses, imatges manipulades i continguts creats amb intel·ligència artificial. Havíem d'observar la informació i pensar si era real o si podia estar manipulada. He après a ser més crític amb el que veig a Internet i a comprovar les fonts abans de creure'm una informació.", "M'ha ajudat a utilitzar Internet d'una manera més responsable. També he entès que no tot el que veiem a les xarxes socials és veritat."], ["Aquesta activitat consistia a treballar la creativitat i buscar diferents solucions davant d'un problema o situació. Havíem de pensar en idees originals i no quedar-nos només amb la primera resposta que ens venia al cap. He après que un mateix problema pot tenir moltes solucions diferents i que és important pensar de manera creativa.", "M'ha ajudat a desenvolupar la imaginació i a tenir una mentalitat més oberta. També he après a valorar idees diferents de les meves."], ["Aquesta activitat consistia a participar en una dinàmica de grup en què havíem de construir idees a partir de les aportacions dels companys. En lloc de rebutjar les propostes, havíem de continuar-les i afegir-hi noves idees. He après la importància d'escoltar, participar i col·laborar per aconseguir millors resultats.", "M'ha ajudat a comunicar-me millor amb els altres i a treballar en equip. També he vist que les idees poden millorar molt quan es comparteixen."], ["Aquesta activitat consistia a treballar la manera de comunicar-nos amb les altres persones, tenint en compte els seus sentiments i punts de vista. Havíem de reflexionar sobre la importància d'escoltar sense jutjar i expressar-nos correctament. He après que una bona comunicació necessita respecte, comprensió i empatia.", "M'ha ajudat a entendre millor les altres persones i les seves opinions. També m'ha ensenyat que saber escoltar és tan important com saber parlar."], ["Aquesta activitat consistia a treballar la creativitat i la publicitat mitjançant la creació d'un anunci amb unes condicions o característiques determinades. Havíem de buscar una manera original de presentar i promocionar una idea o producte. He après que per captar l'atenció de les persones és important comunicar bé el missatge i utilitzar la imaginació.", "M'ha ajudat a desenvolupar la creativitat i a entendre millor com funciona la publicitat. També he après que una bona idea pot marcar la diferència."], ["Aquesta activitat consistia a analitzar diferents situacions i pensar si els errors o problemes podien convertir-se en oportunitats. Havíem de reflexionar sobre com reaccionem davant les dificultats i quines alternatives tenim. He après que és important tenir una actitud positiva, buscar solucions i no rendir-se a la primera.", "M'ha ajudat a canviar la manera de veure els problemes i els errors. He entès que de les situacions difícils també en podem treure coses positives."], ["Aquesta activitat consistia a participar en un repte pràctic relacionat amb la construcció i el treball en equip. Havíem de planificar, provar diferents idees i buscar la millor manera d'aconseguir l'objectiu. He après que és important experimentar, organitzar-se i comprovar si les nostres idees funcionen abans de donar una tasca per acabada.", "M'ha ajudat a entendre que no sempre la primera idea és la millor. També he après que provar, equivocar-se i millorar és una part important del procés."], ["Aquesta activitat consistia a elaborar unes instruccions per explicar com fabricar una caixa de manera ordenada i clara. Calia pensar en els passos necessaris perquè una altra persona pogués seguir el procés correctament. He après que les instruccions han de ser precises, fàcils d'entendre i estar ben organitzades.", "M'ha ajudat a treballar la precisió i l'organització. També he entès que explicar bé un procés és fonamental perquè el resultat sigui correcte."], ["Aquesta activitat consistia a superar diferents reptes relacionats amb un procés de producció, tenint en compte l'organització i la precisió. Havíem de treballar de manera ordenada per aconseguir els resultats esperats. He après que en una empresa és molt important planificar les tasques, aprofitar els recursos i controlar la qualitat del treball.", "M'ha ajudat a entendre millor com funciona un procés de producció. També he après que una bona organització permet treballar de manera més eficient."], ["Aquesta activitat consistia a conèixer i diferenciar tres maneres de reaccionar davant d'un conflicte. Vam treballar les diferents formes de respondre a una situació de desacord i les conseqüències que poden tenir. He après que la manera com ens comuniquem pot ajudar a resoldre els conflictes o, al contrari, empitjorar-los.", "M'ha ajudat a reflexionar sobre com reacciono quan tinc un problema amb algú. També he entès que és important saber expressar la meva opinió amb respecte."], ["Aquesta activitat consistia a afrontar una situació en què calia prendre una decisió en grup, tenint en compte diferents opinions i punts de vista. Havíem de parlar, argumentar les nostres idees i arribar a una decisió conjunta. He après que prendre decisions en equip requereix escoltar, respectar i saber arribar a acords.", "M'ha ajudat a entendre que no sempre tothom pensa igual i que això no ha de ser un problema. També he après a valorar les opinions dels altres."], ["Aquesta activitat consistia a treballar la creativitat a partir d'objectes i buscar-los diferents utilitats o possibilitats. Havíem de deixar volar la imaginació i trobar idees originals que anessin més enllà de l'ús habitual dels objectes. He après que podem trobar solucions creatives a partir de coses molt senzilles.", "M'ha ajudat a desenvolupar la imaginació i a mirar els objectes des d'una altra perspectiva. També he après que la creativitat es pot treballar i millorar."], ["Aquesta activitat consistia a aprendre a elaborar un currículum vitae per presentar la nostra formació, experiència, habilitats i dades personals. Havíem d'organitzar la informació de manera clara i atractiva per donar una bona primera impressió. He après quines parts ha de tenir un currículum i la seva importància a l'hora de buscar feina.", "M'ha ajudat a preparar-me millor per al meu futur laboral. També he après a presentar les meves capacitats i qualitats d'una manera professional."], ["Aquesta activitat consistia a conèixer com funciona una entrevista de feina i com ens hem de preparar per afrontar-la. Vam treballar la importància de comunicar-nos correctament, respondre les preguntes i mostrar una actitud adequada. He après que la preparació, la confiança i la manera d'expressar-nos són molt importants en un procés de selecció.", "M'ha ajudat a sentir-me més preparat per afrontar una futura entrevista de feina. També he entès la importància de transmetre una bona imatge i mostrar les meves habilitats."]];
+X.forEach((x,i)=>{A[i][3]=x[0];A[i][6]=x[1]});
+let S={acts:A.map(a=>({c:a[3],r:a[6]||P,s:a[4],img:''})),sec:{...SEC}};
+try{const x=JSON.parse(localStorage.getItem(K)||'null');if(x){S.sec={...S.sec,...x.sec};x.acts.forEach((o,i)=>S.acts[i]&&Object.assign(S.acts[i],o))}else{const v=JSON.parse(localStorage.getItem('carpeta-aprenentatge-v1')||'null');if(v){Object.assign(S.sec,v.sec);v.acts.forEach((o,i)=>S.acts[i]&&o.img&&(S.acts[i].img=o.img))}}}catch(e){}
+let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},300)};
+const $=s=>document.querySelector(s),esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const lab=[['c','En què consistia i què he après'],['r','Conclusió personal']];
+$('#grid').innerHTML=A.map((a,i)=>{const o=S.acts[i],im=o.img;
+return`<article class="card rv${im?' hasimg':''}" data-i="${i}" tabindex="0" style="--h:${a[2]}">
+<div class="img" style="${im?`background-image:url('${im.replace(/'/g,'%27')}')`:''}"></div>
+<div class="ph">${a[1]}<i>Imatge provisional · aquí anirà la foto</i></div>
+<button class="cam" type="button">📷 Canvia imatge</button>
+<div class="front"><span>Activitat ${String(i+1).padStart(2,'0')}</span><h3>${esc(a[0])}</h3></div>
+<div class="panel"><h3>${esc(a[0])}</h3>${lab.map(([k,l])=>`<div class="s"><b>${l}</b><p class="ed${k=='s'?' sk':''}" data-k="${k}"></p></div>`).join('')}</div></article>`}).join('');
+document.querySelectorAll('.card').forEach(c=>{const i=+c.dataset.i;c.querySelectorAll('[data-k]').forEach(p=>p.textContent=S.acts[i][p.dataset.k]);
+c.addEventListener('click',e=>{if(document.body.classList.contains('edit')||e.target.closest('.cam'))return;c.classList.toggle('open');document.querySelectorAll('.card.open').forEach(o=>o!==c&&o.classList.remove('open'))});
+c.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target===c){e.preventDefault();c.classList.toggle('open')}});
+c.querySelector('.cam').onclick=()=>{const u=prompt('Enganxa l\'enllaç (URL) d\'una imatge, o deixa-ho buit per pujar un fitxer:');if(u===null)return;if(u.trim())setImg(c,i,u.trim());else{$('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>setImg(c,i,r.result);r.readAsDataURL(f);e.target.value=''};$('#file').click()}}});
+function setImg(c,i,u){S.acts[i].img=u;c.querySelector('.img').style.backgroundImage=`url("${u}")`;c.classList.add('hasimg');save()}
+document.addEventListener('input',e=>{const p=e.target;if(!p.classList.contains('ed'))return;S.acts[+p.closest('.card').dataset.i][p.dataset.k]=p.innerText;save()});
+$('#ed').onclick=()=>{const on=document.body.classList.toggle('edit');$('#ed').textContent=on?'✓ Acaba l\'edició':'✎ Mode edició';document.querySelectorAll('.ed').forEach(p=>p.contentEditable=on);if(on)document.querySelectorAll('.rv').forEach(r=>r.classList.add('in'))};
+$('#rs').onclick=()=>{if(confirm('Segur que vols esborrar tots els teus canvis?')){try{localStorage.removeItem(K)}catch(e){}location.reload()}};
+/* scroll reveal + botó amunt */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((r,i)=>{r.style.transitionDelay=(r.classList.contains('card')?(i%4)*70:0)+'ms';io.observe(r)});
+$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+addEventListener('scroll',()=>$('#top').classList.toggle('show',scrollY>700),{passive:true});
+/* partícules */
+const cv=$('#fx'),cx=cv.getContext('2d');let W,H,ps=[],run=true;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;ps=Array.from({length:Math.min(70,W/18|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,vx:(Math.random()-.5)*.25,vy:-Math.random()*.35-.08,c:['#A855F7','#C084FC','#8B00FF','#3B82F6'][Math.random()*4|0]}))}
+rs();addEventListener('resize',rs);document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)draw()});
+function draw(){if(!run)return;cx.clearRect(0,0,W,H);for(const p of ps){p.x+=p.vx;p.y+=p.vy;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fillStyle=p.c;cx.shadowColor=p.c;cx.shadowBlur=12;cx.globalAlpha=.8;cx.fill()}requestAnimationFrame(draw)}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)draw();
+</script>
+</body>
+</html>
